@@ -291,5 +291,10 @@ position = Vector2(-31, 5)
 position = Vector2(38, 102)
 shape = SubResource("WorldBoundaryShape2D_slirq")
 
-[node name="Slime" parent="." unique_id=690974138 instance=ExtResource("6_p57ef")]
+[node name="Enemies" type="Node" parent="." unique_id=1472537412]
+
+[node name="Slime" parent="Enemies" unique_id=690974138 instance=ExtResource("6_p57ef")]
 position = Vector2(535, 19)
+
+[node name="Slime2" parent="Enemies" unique_id=1500113393 instance=ExtResource("6_p57ef")]
+position = Vector2(110, -44)
