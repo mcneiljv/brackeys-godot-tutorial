@@ -1,11 +1,15 @@
 [gd_scene format=4 uid="uid://b1eay2dx4qodm"]
 
+[ext_resource type="Script" uid="uid://dspqusk6w1y2s" path="res://scripts/game_manager.gd" id="1_gee14"]
 [ext_resource type="PackedScene" uid="uid://coykka63nx3pv" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Texture2D" uid="uid://dqnawv2d0vh0l" path="res://assets/sprites/world_tileset.png" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://sfo5bnpt6vy4" path="res://scenes/platform.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://ctv2xkj0rsds6" path="res://scenes/coin.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://dk3888uwm8t6x" path="res://scenes/killzone.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://dw33tkeyojg56" path="res://scenes/slime.tscn" id="6_p57ef"]
+[ext_resource type="FontFile" uid="uid://bewchrgfsi4m4" path="res://assets/fonts/PixelOperator8.ttf" id="7_u5sy4"]
+[ext_resource type="FontFile" uid="uid://qqk0iv4werck" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="9_0tnpc"]
+[ext_resource type="AudioStream" uid="uid://bm46g8pb7kjd8" path="res://assets/music/time_for_adventure.mp3" id="10_vtaks"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -215,6 +219,21 @@ _data = {
 
 [node name="Game" type="Node2D" unique_id=13463380]
 
+[node name="GameManager" type="Node" parent="." unique_id=653875632]
+unique_name_in_owner = true
+script = ExtResource("1_gee14")
+
+[node name="ScoreLabel" type="Label" parent="GameManager" unique_id=339011118]
+offset_left = 576.0
+offset_top = -185.0
+offset_right = 703.0
+offset_bottom = -127.0
+theme_override_colors/font_color = Color(0.43529412, 0.17254902, 0.46666667, 1)
+theme_override_fonts/font = ExtResource("9_0tnpc")
+theme_override_font_sizes/font_size = 8
+text = "Collected X coins."
+horizontal_alignment = 1
+
 [node name="MidTileMapLayer" type="TileMapLayer" parent="." unique_id=1714886702]
 light_mask = 2
 visibility_layer = 2
@@ -298,3 +317,49 @@ position = Vector2(535, 19)
 
 [node name="Slime2" parent="Enemies" unique_id=1500113393 instance=ExtResource("6_p57ef")]
 position = Vector2(110, -44)
+
+[node name="Labels" type="Node" parent="." unique_id=1765625927]
+
+[node name="Label" type="Label" parent="Labels" unique_id=2037373506]
+offset_left = -172.0
+offset_top = -16.0
+offset_right = -81.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.43529412, 0.17254902, 0.46666667, 1)
+theme_override_fonts/font = ExtResource("7_u5sy4")
+theme_override_font_sizes/font_size = 8
+text = "Space to jump."
+
+[node name="Label2" type="Label" parent="Labels" unique_id=785097059]
+offset_left = 333.0
+offset_top = 62.0
+offset_right = 424.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.43529412, 0.17254902, 0.46666667, 1)
+theme_override_fonts/font = ExtResource("7_u5sy4")
+theme_override_font_sizes/font_size = 8
+text = "Falling hurts."
+
+[node name="Label3" type="Label" parent="Labels" unique_id=1227122372]
+offset_left = 765.0
+offset_top = -84.0
+offset_right = 856.0
+offset_bottom = -26.0
+theme_override_colors/font_color = Color(0.43529412, 0.17254902, 0.46666667, 1)
+theme_override_fonts/font = ExtResource("7_u5sy4")
+theme_override_font_sizes/font_size = 8
+text = "Almost there!"
+
+[node name="Label4" type="Label" parent="Labels" unique_id=989034848]
+offset_left = 590.0
+offset_top = -199.0
+offset_right = 681.0
+offset_bottom = -141.0
+theme_override_colors/font_color = Color(0.43529412, 0.17254902, 0.46666667, 1)
+theme_override_fonts/font = ExtResource("7_u5sy4")
+theme_override_font_sizes/font_size = 8
+text = "You made it!"
+horizontal_alignment = 1
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1408527721]
+stream = ExtResource("10_vtaks")
