@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://dw33tkeyojg56" path="res://scenes/slime.tscn" id="6_p57ef"]
 [ext_resource type="FontFile" uid="uid://bewchrgfsi4m4" path="res://assets/fonts/PixelOperator8.ttf" id="7_u5sy4"]
 [ext_resource type="FontFile" uid="uid://qqk0iv4werck" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="9_0tnpc"]
-[ext_resource type="AudioStream" uid="uid://bm46g8pb7kjd8" path="res://assets/music/time_for_adventure.mp3" id="10_vtaks"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -360,6 +359,3 @@ theme_override_fonts/font = ExtResource("7_u5sy4")
 theme_override_font_sizes/font_size = 8
 text = "You made it!"
 horizontal_alignment = 1
-
-[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1408527721]
-stream = ExtResource("10_vtaks")
